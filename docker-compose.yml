@@ -1,0 +1,14 @@
+services:
+  milfyria-bot:
+    build: .
+    container_name: milfyria-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./data/u2net:/root/.u2net
+      - ./config:/app/config
+      - ./prompts:/app/prompts
+    environment:
+      - DB_PATH=/app/data/bot.db
